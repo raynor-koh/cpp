@@ -415,3 +415,116 @@ When we have multiple `.obj` files and the functions are defined in multiple `.o
 Linking is to find where each symbol and function is and link them together. Even if all the code is written in one file, the application still needs to know the entry point so that the runtime library can jump to there and start executing code.
 
 == Examples
+
+=== Example 1
+
+```cpp
+#include <iostream>
+
+void Log(const char* message)
+{
+    std::cout << message << std::endl;
+}
+
+int multiply(int a, int b)
+{
+    Log("Multiply");
+    return a * b;
+}
+```
+
+Compiling the above would give a linking entry because no entry point has been defined.
+
+- Error codes starting with `C` indicates an error occurred at the compilation step
+- Error codes starting wtih `LINK` indicates an error occured at the linking step.
+
+The below code would have compiled okay:
+
+```cpp
+#include <iostream>
+
+void Log(const char* message)
+{
+    std::cout << message << std::endl;
+}
+
+int multiply(int a, int b)
+{
+    Log("Multiply");
+    return a * b;
+}
+
+int main() {
+    
+}
+```
+
+=== Example 2
+
+```cpp
+// Math.cpp
+#include <iostream>
+
+int Multiply(int a, int b)
+{
+    Log("Multiply");
+    return a * b;
+}
+
+int main() {
+    std::cout << Multiply(5, 8) << std::endl;
+    std::cin.get();
+}
+
+// Log.cpp
+#include <iostream>
+
+void Log(const char *message)
+{
+    std::cout << message << std::endl;
+}
+```
+
+We now move the `Log` function into a separate file `Log.cpp`. The compilation of `Math.cpp` into the executable file will fail because the file has no knowledged that a function called `Log` exists.
+
+Therefore, we add declaration in the `Math.cpp` file with the function signature of the actual `Log` function.
+
+```cpp
+#include <iostream>
+
+void Log(const char *message);
+
+int Multiply(int a, int b)
+{
+    Log("Multiply");
+    return a * b;
+}
+
+int main() {
+    std::cout << Multiply(5, 8) << std::endl;
+    std::cin.get();
+}
+```
+
+==== Unresolved External Symbol
+
+Linker cannot find something that it needs.
+
+For example, if we refactor `Log` to `Logr`. The compilation would fail again. However,if we comment out the `Log(message)` line, the compilation would pass because we never called that function.
+
+If we comment out the `Multiply` function instead and not the `Log("Multiply")` line, we would still get the linking error even though we never call the `Log` function. This is because we could technically be using it in another file and the linker would need to use that.
+
+If we were to declare that the function is only used for that translation unit:
+```cpp
+static int Multiply(int a, int b) {
+  Log("Multiply");
+  return a * b;
+}
+```
+
+==== Duplicate symbols
+
+Functions or variables that have the same name parameters. The linker will deem it as ambiguous and not know which function to use.
+
+- `inline`: override the called function
+- Move the definition to one translation unit and leave the declaration only in `Log.h`
