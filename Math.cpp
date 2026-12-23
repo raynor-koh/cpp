@@ -1,5 +1,7 @@
-int multiply(int a, int b)
+#define INTEGER int
+
+INTEGER multiply(int a, int b)
 {
-    int result = a * b;
+    INTEGER result = a * b;
     return result;
-#include "EndBrace.h"
+}
