@@ -1,0 +1,417 @@
+#import "@preview/codly:2.0.0" as codly
+#show: codly.theme("github-light", accent: rgb("8250df"))
+#show raw.where(block: true): codly.new
+
+#set text(font: "Quicksand")
+
+= How C++ Works
+
+```cpp
+#include <iostream>
+
+int main()
+{
+    std::cout << "Hello World!" << std::endl;
+    std::cin.get();
+}
+```
+
+Anything that begins with a `#` is a pre-processor statement. When the compiler receives the source file, it would pre-process all the pre-processor statements.
+
+`#include` will find a file, which in this case is `iostream`, and then take all the contents of that `iostream` file and paste it into the current source file. Files that are included are called header files.
+
+`#include <iostream>` gives the definition of the function `cout`.
+
+
+The main function is the entry point of the application. The computer will start executing code from this function line by line.
+
+In the above example, it would execute:
+
++ `std::cout << "Hello World!" << std::endl;`
++ `std::cin.get();`
+
+#import "@preview/calloutly:1.2.1" : calloutly, callout-style, callout, note, tip, important, warning, caution, success, error, code-block-style
+
+#note[
+  Notice the `main` function did not return an integrer even though the function signature specifies that the return type is `int`
+
+  This is a special case because we don't have to return any kind of value from the main function. It is assumed to be returning 0.
+]
+
+`<<` are actually just an overloaded operator. Think of them as a function.
+
+```cpp
+std::cout << "Hello World!" << std::endl;
+
+// is the same as
+
+std::cout.print("Hello World!").print(std::endl);
+```
+
+What we are doing here is pushing the `"Hello World"` string into the `cout` and then we push an `endl` endline.
+
+
+`std:cin.get()` will be waiting for us to press Enter.
+
+== How to get from text in source file to actual executable binary file?
+
++ Evaluate pre-processor statements before compiling the file
+  - In the above example, it includes all the contents of the `iostream` file into the current file.
++ Compiler transforms the C++ code into actual machine code.
+
+
+Solution Configuration: Debug / Release
+  - Set of rules that applies to building of the project
+Solution Platform: x64 / x86
+  - The platform we are targeting with the current compilation
+
+Header files do not get compiled, only `.cpp` files. Header files are included via the pre-processor statement `#include`.
+
+Every `.cpp` files gets copmiled individually into an `.obj` object file. Once we have all the individual `.obj` files, we need some way to stitch them together into one `.exe` file. The linker takes all the `.obj` files and stitches them together into one `.exe` file.
+
+The compilation error list in Visual Studio is mostly garbage. It might appear to be readable for really small things. Most of the time, it is actually missing information. It works by pausing the output window and look for the word error and then throws it onto the screen. Therefore, we should look at the output window where the compile command is run.
+
+Compiling a single file in the case of `Main.cpp` does not invoke the linker.
+
+Suppose in the `Main.cpp` file, we have:
+
+```cpp
+#include <iostream>
+
+void Log(const char* message)
+{
+    std::cout << message << std::endl;
+}
+
+int main()
+{
+    Log("Hello World!");
+    std::cin.get();
+}
+```
+
+We want to move the `Log` function into a separate file `Log.cpp`.
+
+=== Version 1:
+
+```cpp
+// Main.cpp
+#include <iostream>
+
+int main()
+{
+    Log("Hello World!");
+    std::cin.get();
+}
+
+// Log.cpp
+void Log(const char* message)
+{
+    std::cout << message << std::endl;
+}
+```
+
+Compiling the code above results in a compilation error because `cout` is not a member of `std`. This is because we have not declared the symbol for `cout`. Every kind of symbol in C++ needs some kind of declaration.
+
+=== Version 2
+
+```cpp
+// Main.cpp
+#include <iostream>
+
+int main()
+{
+    Log("Hello World!");
+    std::cin.get();
+}
+
+// Log.cpp
+#include <iostream>
+
+void Log(const char* message)
+{
+    std::cout << message << std::endl;
+}
+```
+
+Including the declaration `#include <iostream>` in `Log.cpp` will allow the definition of the `cout` function to be defined.
+
+However, compiling the `Main.cpp` now throws a new error where `Log` is not found. To fix this, we provide a declaration that `Log` exists,i.e. a promise to the compiler that there is a function called `Log`. The compiler will believe us and is not responsible for finding where the `Log` function exists.
+
+- Declaration: A statement that says this symbol / function exists.
+- Definition: A statement that defines what the function actually is, i.e the body of the function.
+
+Currently, we can compile both the `Main.cpp` and `Log.cpp` into its object files individually. Once the files have been compiled, the linker will find the definition of the log function and wire it up to the `Main.cpp`. Otherwise, we would get a linker error.
+
+The linker job is to resolve symbols and wire up functions across files. If it cannot find the function definition, it would throw a linker error.
+
+= How the C++ Compiler Works
+
+The compiler transforms the text in the `.cpp` files into an `.obj` files. It needs to pre-process the code and then tokenize the C++ language into a format that the compiler can understand and reason with, i.e. an abstract syntax tree.
+
+Once the AST has been generated, the compiler can start to generate code which is the machine code to be executed.
+
+`.cpp` files are translation units. A file is just another way to feed the compiler the translation unit and it is the programmer's responsibility for telling the compiler what file type and what to do with it.
+
+During the pre-processing stage, the compiler will evaluate every single pre-processing statement.
+
+== Pre-process
+=== `#include` pre-processor
+
+`#include` specifies which file to include. The pre-processor will read all of that file and paste it into the current file where the `#include` statement was.
+
+```cpp
+// Math.cpp
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+#include "EndBrace.h"
+
+// EndBrace.h
+}
+```
+
+In the above example, the `Math.cpp` file would compile because the `#include "EndBrace.h` would have replaced that line with whatever was in the `EndBrace.h` file, i.e. the `}`.
+
+We can see this using `g++ -E Math.cpp -o Math.i`:
+
+```cpp
+# 0 "Math.cpp"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "Math.cpp"
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+# 1 "EndBrace.h" 1
+}
+# 6 "Math.cpp" 2
+```
+
+Suppose we do this:
+
+```cpp
+#include <iostream>
+
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+}
+```
+
+We have about 36k LoC with the `int multiply(int a, int b)` function at the very bottom.
+
+=== `#define` pre-processor
+
+Suppose we have this:
+
+```cpp
+// Math.cpp
+#define INTEGER int
+
+INTEGER multiply(int a, int b)
+{
+    INTEGER result = a * b;
+    return result;
+}
+```
+
+The above will get compiled to:
+```cpp
+# 0 "Math.cpp"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "Math.cpp"
+
+
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+}
+```
+
+If we were to change it to `#define INTEGER cherno` then `INTEGER` would be replaced by `cherno`.
+
+=== `#if` pre-processor
+
+`#if` allows us to include or exclude code based on a given condition
+
+```cpp
+// Math.cpp
+#if 1
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+}
+#endif
+
+// Math.i
+# 0 "Math.cpp"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "Math.cpp"
+
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+}
+```
+
+We notice that the code looks exactly the same as without the pre-processor statement.
+
+```cpp
+// Math.cpp
+#if 0
+int multiply(int a, int b)
+{
+    int result = a * b;
+    return result;
+}
+#endif
+
+// Math.i
+# 0 "Math.cpp"
+# 0 "<built-in>"
+# 0 "<command-line>"
+# 1 "Math.cpp"
+```
+
+Notice that the code block within the `#if 0` disappears.
+
+== Compiling
+
+The `.obj` file contains the machine code that the CPU will run which is unreadable.
+
+We can use `g++ -S Math.cpp -o Math.s` to get the assembly file which is more readable.
+
+```yasm
+	.file	"Math.cpp"
+	.text
+	.globl	_Z8multiplyii
+	.def	_Z8multiplyii;	.scl	2;	.type	32;	.endef
+	.seh_proc	_Z8multiplyii
+_Z8multiplyii:
+.LFB0:
+	pushq	%rbp
+	.seh_pushreg	%rbp
+	movq	%rsp, %rbp
+	.seh_setframe	%rbp, 0
+	subq	$16, %rsp
+	.seh_stackalloc	16
+	.seh_endprologue
+	movl	%ecx, 16(%rbp)
+	movl	%edx, 24(%rbp)
+	movl	16(%rbp), %eax
+	imull	24(%rbp), %eax
+	movl	%eax, -4(%rbp)
+	movl	-4(%rbp), %eax
+	addq	$16, %rsp
+	popq	%rbp
+	ret
+	.seh_endproc
+	.ident	"GCC: (Rev2, Built by MSYS2 project) 14.2.0"
+```
+
+The above would be the actual instructions that the CPU would execute.
+
+Using the `-O2` optimisation:
+
+```yasm
+	.file	"Math.cpp"
+	.text
+	.p2align 4
+	.globl	_Z8multiplyii
+	.def	_Z8multiplyii;	.scl	2;	.type	32;	.endef
+	.seh_proc	_Z8multiplyii
+_Z8multiplyii:
+.LFB0:
+	.seh_endprologue
+	movl	%ecx, %eax
+	imull	%edx, %eax
+	ret
+	.seh_endproc
+	.ident	"GCC: (Rev2, Built by MSYS2 project) 14.2.0"
+```
+
+We would get a much shorter assembly file.
+
+=== Constant Folding
+
+Anything that is constant and can be worked out at compile time
+
+```cpp
+const char* Log(const char* message)
+{
+    return message;
+}
+
+int multiply(int a, int b)
+{
+    Log("Multiply");
+    return a * b;
+}
+```
+
+```assembly
+	.file	"Math.cpp"
+	.text
+	.globl	_Z3LogPKc
+	.def	_Z3LogPKc;	.scl	2;	.type	32;	.endef
+	.seh_proc	_Z3LogPKc
+_Z3LogPKc:
+.LFB0:
+	pushq	%rbp
+	.seh_pushreg	%rbp
+	movq	%rsp, %rbp
+	.seh_setframe	%rbp, 0
+	.seh_endprologue
+	movq	%rcx, 16(%rbp)
+	movq	16(%rbp), %rax
+	popq	%rbp
+	ret
+	.seh_endproc
+	.section .rdata,"dr"
+.LC0:
+	.ascii "Multiply\0"
+	.text
+	.globl	_Z8multiplyii
+	.def	_Z8multiplyii;	.scl	2;	.type	32;	.endef
+	.seh_proc	_Z8multiplyii
+_Z8multiplyii:
+.LFB1:
+	pushq	%rbp
+	.seh_pushreg	%rbp
+	movq	%rsp, %rbp
+	.seh_setframe	%rbp, 0
+	subq	$32, %rsp
+	.seh_stackalloc	32
+	.seh_endprologue
+	movl	%ecx, 16(%rbp)
+	movl	%edx, 24(%rbp)
+	leaq	.LC0(%rip), %rax
+	movq	%rax, %rcx
+	call	_Z3LogPKc
+	movl	16(%rbp), %eax
+	imull	24(%rbp), %eax
+	addq	$32, %rsp
+	popq	%rbp
+	ret
+	.seh_endproc
+	.ident	"GCC: (Rev2, Built by MSYS2 project) 14.2.0"
+```
+
+We see that `.LFB0` is the `Log` function and called via the `call` instruction.
+
+When we have multiple `.obj` files and the functions are defined in multiple `.obj` files, it is the linker's responsibility to link them all together.
+
+= How the C++ Linker Works
+
+Linking is to find where each symbol and function is and link them together. Even if all the code is written in one file, the application still needs to know the entry point so that the runtime library can jump to there and start executing code.
+
+== Examples

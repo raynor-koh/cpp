@@ -1,7 +1,10 @@
-#if 0
+const char* Log(const char* message)
+{
+    return message;
+}
+
 int multiply(int a, int b)
 {
-    int result = a * b;
-    return result;
+    Log("Multiply");
+    return a * b;
 }
-#endif
