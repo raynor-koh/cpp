@@ -1,7 +1,7 @@
-#define INTEGER int
-
-INTEGER multiply(int a, int b)
+#if 0
+int multiply(int a, int b)
 {
-    INTEGER result = a * b;
+    int result = a * b;
     return result;
 }
+#endif
