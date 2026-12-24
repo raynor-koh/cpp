@@ -528,3 +528,81 @@ Functions or variables that have the same name parameters. The linker will deem 
 
 - `inline`: override the called function
 - Move the definition to one translation unit and leave the declaration only in `Log.h`
+
+= Variables in C++
+
+Variable allow us to name a piece of data stored in memory so that we can refer to it. It will be stored in the stack or the heap.
+
+Primitive Data Types:
+- Only distinction is the size of the variable type.
+
+```
+type name = value
+
+// value is optional
+```
+
+`int` has a size of 4 bytes but the actual size depends on the compiler.
+- Because it is 4 bytes large, we are limited to the range of numbers we can store in an `int` type.
+
+Signed integers `int` store from around -2 billion to +2 billion. Anything larger will need a larger data type; otherwise will run into integer overflow error.
+
+With 4 bytes of data, we can store $4 times 8 = 32$bits. Therefore, since it is signed variable, one of the 32 bits must be for the sign to indicate if positive or negative. Minimum value of $- 2^31$ and a maximum value of $2^31$.
+
+Unsigned integrs do not have a sign and is declared as:
+
+```cpp
+unsigned int variable = 8;
+```
+This gives us 32 bits to play with and hence the range is from 0 to $2^32$ instead, which is double of the maximum of the signed integer.
+
+#pagebreak()
+
+== Data Types
+
+- `char`: 1 byte
+- `short`: 2 byte
+- `int`: 4 bytes
+- `long`: usually 4 bytes depending on compiler
+- `long long`: 8 bytes
+
+`char` is also traditionally used to store characters. The character will be converted to its equivalent numerical ASCII value.
+
+```cpp
+char character = 'A';   // Prints 'A'
+char character = 65;    // Still prints 'A'
+```
+
+This is because `cout` treats the `char` as a character but it is changed to a `short`, it would be treated as a number.
+
+== Decimal Values
+
+- `float`: decimal value that occupies 4 bytes of data
+    - Need to append a `f` to mark it as a float `float variable = 5.5f`
+- `double`: decimal value that occupies 8 bytes of data
+
+== Boolean
+
+- `bool`: either true (1) or false (0)
+    - occupies one byte of memory
+
+Representing a `bool` technically only requires 1 bit to represent. However, when addressing memory, there is no way to address individual bits and hence we can only use the lowest denominator, i.e. one byte. We can also be really smart about it and store 8 `bool` variables as one byte.
+
+== `sizeof` operator
+
+Using `sizeof` gives the amount of space that variable takes up.
+
+```cpp
+// parentheses are optional
+sizeof bool
+sizeof(bool)        // 1
+sizeof(int)         // 4
+sizeof(double)      // 8
+```
+
+== Pointers and References
+
+- `bool*` is a pointer
+- `bool&` is a reference
+
+Pointers and references will be covered in a later section.

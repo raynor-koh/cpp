@@ -1,9 +1,10 @@
 #include <iostream>
 
-void Log(const char* message);
-
 int main()
 {
-    Log("Hello World!");
+    int variable = 8;
+    std::cout << variable << std::endl;
+    variable = 20;
+    std::cout << variable << std::endl;
     std::cin.get();
 }
