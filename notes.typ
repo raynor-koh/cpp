@@ -606,3 +606,44 @@ sizeof(double)      // 8
 - `bool&` is a reference
 
 Pointers and references will be covered in a later section.
+
+= Functions in C++
+
+Functions are blocks of code written to perform a specific task. They do not belong to a class; functions that belong to a class are called methods.
+
+Format is `returnType functionName(parameters: optional)`.
+- `void` means the function returns nothing
+
+```cpp
+int Multiply(int a, int b)
+{
+    return a * b;
+}
+int result = Multiply(3, 2);
+```
+
+== Case 1: Repeated Work
+
+```cpp
+int result = Multiply(3, 2);
+std::cout << result << std::endl;
+int result2 = Multiply(8, 5);
+std::cout << result2 << std::endl;
+int result3 = Multiply(90, 45);
+std::cout << result3 << std::endl;
+```
+
+We can instead create function `MultiplyAndLog` to do the multiplication and the logging:
+```cpp
+void MultiplyAndLog(int a, int b)
+{
+    int result = Multiply(a, b);
+    std::cout << result << std::endl;
+}
+```
+
+Every time we call a function, the compiler generates a call instruction. In a running program that would need to create the entire stack frame and push it onto the stack the parameters, the return address and we jump to a different part of the directory for the instructions. This takes time and hence slows down the program.
+
+== Case 2: Main function returns nothing
+
+A function with the return type needs to return a value. Only the main function is exempt from returning value.
