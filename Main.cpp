@@ -1,13 +1,9 @@
 #include <iostream>
-
-int Multiply(int a, int b)
-{
-    return a * b;
-}
+#include "Log.h"
 
 int main()
 {
-    int result = Multiply(3, 2);
-    std::cout << result << std::endl;
+    InitLog();
+    Log("Hello World")  ;
     std::cin.get();
 }

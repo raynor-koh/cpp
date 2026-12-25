@@ -647,3 +647,95 @@ Every time we call a function, the compiler generates a call instruction. In a r
 == Case 2: Main function returns nothing
 
 A function with the return type needs to return a value. Only the main function is exempt from returning value.
+
+= C++ Header Files
+
+A place store declarations for functions.
+
+```cpp
+// Log.cpp
+void InitLog()
+{
+    Log("Initializing Log");
+}
+```
+
+The file `Log.cpp` does not know about the `Log` which exists in a different file. Therefore, we need to tell it that the `Log` function exists but it exists in a different file.
+
+```cpp
+void Log(const char* message);
+
+void InitLog()
+{
+    Log("Initializing Log");
+}
+```
+
+Instead of copying and pasting the function declaration each time we want to use the `Log` function, we can instead use a header file.
+
+A header file gets included into `.cpp` files via `#include` pre-processor statement.
+
+```cpp
+// Log.h
+void Log(const char* message);
+
+// Log.cpp
+#include "Log.h"
+
+void InitLog()
+{
+    Log("Initializing Log");
+}
+
+// Main.cpp
+#include <iostream>
+#include "Log.h"
+
+int main()
+{
+    InitLog();
+    Log("Hello World")  ;
+    std::cin.get();
+}
+```
+
+Sometimes there would be a `#pragma once` statement at the top of the header file. `#pragma once` means that include the header file only once, i.e. a header guard. In a single translation unit, there would only be one copy of that header file. This is to prevent duplicate errors from copying and pasting that file multiple times.
+
+```cpp
+#pragma once
+
+struct Player {};
+```
+
+In the above example, if we reference the header file twice, there would be two structures with the same name, i.e. re-definition of struct error.
+
+== Alternative Way of Defining Header Guards
+
+```cpp
+#ifndef _LOG_H
+#define _LOG_H
+
+void InitLog();
+void Log(const char* message);
+
+struct Player {};
+
+#endif
+```
+
+- `#ifndef` checks if `_LOG_H` is defined.
+- If not defined, `#define` would define `_LOG_H`.
+- If it has been defined, then we would not include the next three lines of code.
+
+== Discrepancy between `#include` statements
+
+Some uses the quotes; others use the angular brackets. When compiling a program, we can tell the compiler certain include PATH to folders in the computer, i.e. compiler searches the include PATH for the files needed.
+
+Quotes are used to include files that are relative to the current file.
+
+```cpp
+#include "../Log.h"     // Goes up to parent directory
+#include <iostream>     // Search inside the include directory
+```
+
+Header files that are in the C standard library would have a `.h` extension. However, C++ standard library files do not have, i.e. `iostream`.
