@@ -739,3 +739,31 @@ Quotes are used to include files that are relative to the current file.
 ```
 
 Header files that are in the C standard library would have a `.h` extension. However, C++ standard library files do not have, i.e. `iostream`.
+
+= Debugging in C++
+
+- Breakpoints on any line of code where execution will pause on that line
+    - Take a look at the memory of the state at that point
+
+```cpp
+#include <iostream>
+#include "Log.h"
+
+int main()
+{
+    int a = 8;
+    a++;
+    const char* string = "Hello";
+
+    for (int i = 0; i < 5; i++)
+    {
+        const char c = string[i];
+        std::cout << c << std::endl;
+    }
+    Log("Hello World");
+    std::cin.get();
+}
+```
+
+- On line 6, before `int a = 8;` is executed, the value of `a` is the memory address of the variable `a`.
+- `watch` allows us to monitor the variable
