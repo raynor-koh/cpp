@@ -961,3 +961,85 @@ char** ptr = &buffer;
 ```
 
 The above stores a pointer to the pointer that points to the memory address at the beginning of `buffer`.
+
+= References in C++
+
+Pointers and references are roughly the same thing in terms of what the computer can do.
+
+A reference is a way to reference an existing variable. Unlike pointers where we can create a new pointer variable, we cannot do that with references. References must reference an already existing variable; they are not new variables. They do not occupy memory or storage.
+
+== Syntax and Usage
+
+```cpp
+int a = 5;
+int* b = &a;
+int& ref = a;
+```
+
+`int&` is part of the type. We have created an alias referencing `a` and use `ref` as if it was `a`.
+
+== Passing by Reference
+
+```cpp
+void Increment(int value)
+{
+    value++;
+}
+
+int a = 5;
+Increment(a);
+LOG(a);
+```
+
+The above code would copy the value of a, i.e. 5 into the function `Increment` and create a new variable called `value`. When we run the above code, we would end up with `5` still printed in the console instead of `6`.
+
+To increment the value of `a`, we need to pass it in by reference. We do that by passing the memory address of the variable so that we can look up that memory address and update that value.
+
+```cpp
+void Increment(int* value)
+{
+    (*value)++;
+}
+
+int a = 5;
+Increment(&a);
+```
+
+Without the de-referencing operator `value++` would increment the memory address instead. `*value++` increments first then de-references. `(*value)++` de-references first then increments.
+
+
+=== Using references
+
+```cpp
+void Increment(int& value)
+{
+    value++;
+}
+
+int a = 5;
+Increment(a);
+```
+
+We pass in `a` by reference and do the same thing as in the previous code block.
+
+== Constraints of References
+
+Once a reference is declared, we cannot change that reference. A reference needs to be assigned to something during Initialization.
+
+```cpp
+int a = 5;
+int b = 8;
+int& ref = a;
+ref = b;
+```
+
+The line `ref = b` would set the value of `a` to be equal to `b`.
+
+To change a reference, we need to:
+
+```cpp
+int a = 5;
+int* ref = &a;
+*ref = 2;           // De-reference first then set new value
+ref = &b
+```
