@@ -4,7 +4,6 @@
 
 class Player
 {
-public:
     int x, y;
     int speed;
 
@@ -14,6 +13,17 @@ public:
         y += ya * speed;
     }
 };
+
+struct Vec2
+{
+    float x, y
+
+    void Add(const Vec2& other)
+    {
+        x += other.x;
+        y += other.y;
+    }
+}
 
 int main()
 {

@@ -1106,3 +1106,46 @@ public:
 Player player;
 player.Move(0,5);
 ```
+
+= Classes vs Structs in C++
+
+The difference is due to visibility where classes have its variables and functions private by default but structs have its variables and functions public by default.
+
+```cpp
+struct Player
+{
+    int x, y;
+    int speed;
+
+    void Move(int xa, int ya)
+    {
+        x += xa * speed;
+        y += ya * speed;
+    }
+};
+```
+
+To indicate something is private within a struct, we need to explicitly specify it to be private.
+
+== Usage in Code Differences
+
+The reason for the existence of structs is to maintain backward compatiability with C which does not have classes but have structures.
+
+Cherno uses structs whenever possible when dealing with plain old data (POD), i.e. some structure that represents a variable.
+
+```cpp
+struct Vec2
+{
+    float x, y
+
+    void Add(const Vec2& other)
+    {
+        x += other.x;
+        y += other.y;
+    }
+}
+```
+
+The above is just a representation of two floats and does not contain massive amount of functionality unlike a `Player` class.
+
+Inheritance is not to be used with structs; use a class instead.
