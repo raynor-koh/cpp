@@ -1,34 +1,44 @@
 #include <iostream>
 
-#define LOG(x) std::cout << x << std::endl
-
-class Player
+class Log
 {
-    int x, y;
-    int speed;
-
-    void Move(int xa, int ya)
+public:
+    const int LogLevelError = 0;
+    const int LogLevelWarning = 1;
+    const int LogLevelInfo = 2;
+private:
+    int m_LogLevel = LogLevelInfo;         // _ indicates private class member variable
+public:
+    void SetLevel(int level)
     {
-        x += xa * speed;
-        y += ya * speed;
+        m_LogLevel = level;
+    }
+
+    void Error(const char* message)
+    {   
+        if (m_LogLevel >= LogLevelError)
+            std:: cout << "[ERROR]: " << message << std::endl;
+    }
+
+    void Warn(const char* message)
+    {
+        if (m_LogLevel >= LogLevelWarning)
+            std:: cout << "[WARNING]: " << message << std::endl;
+    }
+
+    void Info(const char* message)
+    {
+        if (m_LogLevel >= LogLevelInfo)
+            std:: cout << "[INFO]: " << message << std::endl;
     }
 };
 
-struct Vec2
-{
-    float x, y
-
-    void Add(const Vec2& other)
-    {
-        x += other.x;
-        y += other.y;
-    }
-}
-
 int main()
 {
-    Player player;
-    player.x = 5;
-    player.Move(0,5);
+    Log log;
+    log.SetLevel(log.LogLevelWarning);
+    log.Warn("Hello!");
+    log.Error("Hello!");
+    log.Info("Hello!");
     std::cin.get();
 }
