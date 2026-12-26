@@ -816,3 +816,46 @@ if (ptr == "Hello")
 else
     Log("Ptr is null");
 ```
+
+= Loops in C++
+
+== `for` Loops
+```cpp
+for (variable instantiation; condition; code called before next iteration)
+{
+    // Code Block
+}
+```
+
+The below examples are also valid code:
+
+```cpp
+// Iterator initialized outside for loop
+int i = 0;
+for ( ; i < 5; i++)
+{
+    Log("Hello World!");
+}
+
+// Increment step implemented within for loop
+int i = 0;
+for ( ; i < 5; )
+{
+    Log("Hello World!");
+    i++;
+}
+```
+
+== `while` Loops
+
+```cpp
+while (condition)
+{
+    // Code Block
+}
+
+do
+{
+    // body executed at least once no matter what
+} while (condition);
+```
