@@ -1,26 +1,11 @@
 #include <iostream>
-#include "Log.h"
+
+#define LOG(x) std::cout << x << std::endl
 
 int main()
-{
-    for (int i = 0; i < 5; i++) 
-    {
-        Log("Hello World");
-    }
-
-    int i = 0;
-    while (i < 5)
-    {
-        Log("Hello World");
-        i++;
-    }
-
-    i = 0;
-    do
-    {
-        Log("Hello World");
-        i++;
-    } while (i < 5);
-
+{   
+    int var = 8;
+    int* ptr = &var;
+    *ptr = 10;
     std::cin.get();
 }

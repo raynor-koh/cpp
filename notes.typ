@@ -859,3 +859,80 @@ do
     // body executed at least once no matter what
 } while (condition);
 ```
+
+= Control Flow in C++
+
+== `continue`
+
+Can only be used inside a loop; Goes to the next iteration of the loop
+
+== `break`
+
+Gets out of the loop; Sometimes used in switch statements
+
+== `return`
+
+Exits a function but needs to return a value based on the function declaration.
+
+#pagebreak()
+
+= Pointers in C++
+
+A pointer is a number which stores a memory address. A memory is like a single street with rows of houses where every house would have an address. Each house is one byte of memory.
+
+== Simplest Pointer: Typeless Pointer
+```cpp
+// Void pointer, i.e. the typeless pointer
+void* ptr = 0;
+```
+
+If a pointer is assigned a type, the data at that address can be presumed to be of that type assigned.
+
+`void* ptr = 0` is an invalid pointer because we are trying to give `ptr` the invalid memory address of 0. However, it is okay for a pointer to be in an invalid state. By doing `void* ptr = 0`, we assign `NULL` to the pointer.
+
+```cpp
+void* ptr = 0;
+void* ptr = NULL;
+void* ptr = nullptr;
+```
+
+== Typed Pointers
+
+Every variable created has an associated memory address where the value of that variable is stored.
+
+`&var` gives the memory address of `var`.
+
+```cpp
+int var = 8;
+void* ptr = &var;
+```
+
+If we were to check the memory address given by `ptr`, we would see `08 00 00 00` where we have 4 bytes of data.
+
+If we do this instead:
+```cpp
+int* ptr = &var;
+```
+
+The type of the pointer does not matter because the pointer will still be an integer that corresponds to the memory address. Types are useful for manipulation of the memory.
+
+== Reading and Writing a Pointer
+
+=== De-Referencing
+
+`&` retrieves the memory address of that variable.
+`*` retrives the value at that memory address.
+
+```cpp
+int var = 8;
+int* ptr = &var;
+// De-reference pointer to access value of 8
+*ptr;
+// De-reference and write new value to address
+*ptr = 10;
+LOG(var);       // Prints value of 10 instead of 8
+```
+
+Note: we cannot assign a value to a `void` pointer. Hence if `void* ptr = &var` and then we try to do `*ptr = 10`, that is not allowed.
+
+Types help to tell the compiler how many bytes the variable requires. However, we can still make mistakes.
