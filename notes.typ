@@ -1043,3 +1043,66 @@ int* ref = &a;
 *ref = 2;           // De-reference first then set new value
 ref = &b
 ```
+
+= Classes in C++
+
+C++ supports Object-Oriented Programming (OOP) but does not enforce it.
+
+The names of classes need to be unique because the class name would serve as a type.
+
+```cpp
+class Player
+{
+    // Definition
+    int x, y;
+    int speed;
+};
+
+Player player;      // Instance of Player object
+```
+
+By default, the visibility of the variables are private. Therefore, we need to do:
+
+```cpp
+class Player
+{
+public:
+    int x, y;
+    int speed;
+}
+```
+
+== Writing Functions for Classes
+
+We can create a function and then pass in the reference to that object.
+
+```cpp
+void Move(Player& player, int xa, int ya)
+{
+    player.x += xa * player.speed;
+    player.y += ya * player.speed;
+}
+
+Player player;
+Move(player, 1, -1);
+```
+
+Classes can contain functionality so the `Move` function can be moved into the `Player` class.
+
+```cpp
+class Player
+{
+public:
+    int x, y;
+    int speed;
+
+    void Move(int xa, int ya)
+    {
+        x += xa * speed;
+        y += ya * speed;
+    }
+};
+
+Player player;
+player.Move(0,5);
+```
