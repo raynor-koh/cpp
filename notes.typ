@@ -1285,3 +1285,45 @@ When we declare that static variable, it is only going to be visible to that C++
 We can also declare the static variable in the header file and then include that header file in different translation units. 
 
 You should use static when you do not want the variable to be global.
+
+= Static for Classes and Structs in C++
+
+`static` within a class means that there is only going to be one instance of that variable across all instances. A change in one class instance would propagate that change.
+
+In a static method, we cannot write code that refers to a class instance because the static method is not link to any class instance.
+
+```cpp
+#include <iostream>
+
+struct Entity
+{
+    static int x, y;
+
+    static void Print()
+    {
+        std::cout << x << " , " << y << std::endl;
+    }
+};
+
+// Define the static variables
+int Entity::x;
+int Entity::y;
+
+int main()
+{
+    Entity e;
+    e.x =2;
+    e.y = 3;
+
+    Entity e1;
+    // Can refer to them like this instead, i.e. two variables in the Entity namespace
+    Entity::x = 5;
+    Entity::y = 8;
+
+    e.Print();
+    Entity::Print();
+    std::cin.get();
+}
+```
+
+However, we cannot keep the variables non-static but the method static. This is because static methods cannot access non-static variables.
