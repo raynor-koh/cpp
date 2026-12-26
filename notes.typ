@@ -767,3 +767,52 @@ int main()
 
 - On line 6, before `int a = 8;` is executed, the value of `a` is the memory address of the variable `a`.
 - `watch` allows us to monitor the variable
+
+#pagebreak()
+
+= Conditions and Branches in C++
+
+Evaluation of actual condition and jump to branch depending on that evaluation.
+
+The entire application and the branches are loaded into memory. After evaluating the condition, the CPU will then jump to the part of the memory for that specific branch and start executing the instructions in that branch. Therefore, branches will incur a little overhead.
+
+```cpp
+int x = 5;
+
+if (x == 5) 
+{
+    Log("Hello World");
+}
+```
+
+== Practical Condition Examples
+
+```cpp
+// This is harder to debug
+if (x == 5) Log("Hello World");
+
+// Setting a breakpoint can separate the two statements
+if (x == 5) 
+    Log("Hello World");
+
+// Else if and else statement
+const char* ptr = nullptr;
+if (ptr)
+    Log(ptr);
+else if (ptr == "Hello")
+    Log("Ptr is Hello.")
+else
+    Log("Ptr is null");
+```
+
+`else if` branch only runs if the previous branch fails the condition check. The `if(ptr == "Hello")` branch would run below:
+
+```cpp
+const char* ptr = "Hello";
+if (ptr)
+    Log(ptr);
+if (ptr == "Hello")
+    Log("Ptr is Hello.")
+else
+    Log("Ptr is null");
+```

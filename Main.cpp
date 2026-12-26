@@ -3,15 +3,11 @@
 
 int main()
 {
-    int a = 8;
-    a++;
-    const char* string = "Hello";
+    int x = 5;
 
-    for (int i = 0; i < 5; i++)
+    if (x == 5) 
     {
-        const char c = string[i];
-        std::cout << c << std::endl;
+        Log("Hello World");
     }
-    Log("Hello World");
     std::cin.get();
 }
