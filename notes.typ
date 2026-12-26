@@ -1202,3 +1202,86 @@ int main()
     std::cin.get();
 }
 ```
+
+= Static in C++
+
+Static outside of a class or struct means the linkage of that symbol is only going to be internal. Whereas a static variable inside a class or struct means that variable is going to share memory with all instances of the class, i.e. across all instances, there is only going to be one instance of that variable/method.
+
+== Outside of a Class/Struct
+
+```cpp
+static int s_Variable = 5;
+```
+
+The above line of code means that this variable is only going to be linked internally within the translation unit. A static variable or function means that when it comes time to link those actual functions or variables to actually defined symbols, the linker will not look outside of the scope of the current translation unit for that symbol definition.
+
+```cpp
+// Main.cpp
+#include <iostream>
+
+int s_Variable = 10;
+
+int main()
+{
+    std::cout << s_Variable << std::endl;
+    std::cin.get();
+}
+
+// Static.cpp
+int s_Variable = 5;
+```
+
+By itself, we can compile `Main.cpp`. However, if we include `Static.cpp`, during the linking stage, the linker will throw an error because the global `s_Variable` has already been defined.
+
+```cpp
+// Main.cpp
+#include <iostream>
+
+extern int s_Variable;
+
+int main()
+{
+    std::cout << s_Variable << std::endl;
+    std::cin.get();
+}
+
+// Static.cpp
+int s_Variable = 5;
+```
+
+The `extern` keyword means that the linker will look for the variable `s_Variable` in an external translation unit, i.e. external linking.
+
+However, if we mark `s_Variable` as static, the linker will not see it in a global scope and it is similar to marking the `s_Variable` as private.
+
+The same applies for functions:
+```cpp
+// Main.cpp
+#include <iostream>
+
+extern int s_Variable;
+
+void Function()
+{
+
+}
+
+int main()
+{
+    std::cout << s_Variable << std::endl;
+    std::cin.get();
+}
+
+// Static.cpp
+static int s_Variable = 5;
+
+static void Function()
+{
+    
+}
+```
+
+When we declare that static variable, it is only going to be visible to that C++ file that it was declared in.
+
+We can also declare the static variable in the header file and then include that header file in different translation units. 
+
+You should use static when you do not want the variable to be global.
