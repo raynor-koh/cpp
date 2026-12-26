@@ -936,3 +936,28 @@ LOG(var);       // Prints value of 10 instead of 8
 Note: we cannot assign a value to a `void` pointer. Hence if `void* ptr = &var` and then we try to do `*ptr = 10`, that is not allowed.
 
 Types help to tell the compiler how many bytes the variable requires. However, we can still make mistakes.
+
+== Heap Allocation Example
+
+```cpp
+char* buffer = new char[8];
+memset(buffer, 0, 8);
+
+delete[] buffer;
+```
+
+In the above code, we allocated 8 bytes of memory and it returns a pointer to the beginning of the block of memory.
+
+`memset` takes in a pointer to the beginning of the block of memory and sets it all 8 bytes to 0.
+
+Once we are done with the buffer, we need to delete the allocated memory using `delete[] buffer`.
+
+== Pointers to Pointers
+
+Pointers themselves are just variables and are also stored in memory. Therefore, we can have double pointers, a pointer that points to another pointer.
+
+```cpp
+char** ptr = &buffer;
+```
+
+The above stores a pointer to the pointer that points to the memory address at the beginning of `buffer`.
